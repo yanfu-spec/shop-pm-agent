@@ -1,0 +1,11 @@
+# Colima generates a broad guest-port forwarding rule. Only Joinly needs a TCP
+# forward. Docker's Unix-socket forwarding is configured separately by Colima.
+portForwards:
+  - guestPort: 8000
+    hostIP: "127.0.0.1"
+    guestIP: "127.0.0.1"
+    proto: tcp
+  - guestIP: "0.0.0.0"
+    guestIPMustBeZero: false
+    proto: any
+    ignore: true

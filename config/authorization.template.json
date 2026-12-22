@@ -1,0 +1,30 @@
+{
+  "status": "draft",
+  "meeting_id": "",
+  "meeting_url": "",
+  "platform": "zoom",
+  "display_name": "Yan's AI Assistant",
+  "authorized_by": "",
+  "authorization_source": "",
+  "authorized_at": "",
+  "not_before": "",
+  "expires_at": "",
+  "purpose": "user_owned_test",
+  "audience": ["本场测试会议参会者"],
+  "approved_source_ids": ["U-20261109"],
+  "approved_fact_ids": ["F-IDENTITY", "F-AUTHORITY"],
+  "llm": {
+    "provider": "codex",
+    "allow_network_model": false,
+    "allow_transcript_text": false,
+    "approved_source_ids": [],
+    "authorization_source": ""
+  },
+  "allowed_actions": ["transcribe", "answer_approved_facts", "record_open_questions"],
+  "allow_chat": false,
+  "language": "auto",
+  "trigger_aliases": ["assistant", "ai assistant", "yan", "助手"],
+  "opening_zh": "大家好，我是 Yan 的 AI 会议代理，会根据本场批准资料回答并记录会议要点。未知问题和新的承诺会交回 Yan 确认。",
+  "opening_en": "Hello, I am Yan's AI Assistant, an AI meeting delegate. I answer from approved materials and take meeting notes. Unknown questions and new commitments will be referred to Yan.",
+  "revoked": false
+}

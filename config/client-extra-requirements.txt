@@ -1,0 +1,2 @@
+# Normalize Traditional Chinese from Whisper for matching only; retain raw transcript.
+opencc-python-reimplemented==0.1.7

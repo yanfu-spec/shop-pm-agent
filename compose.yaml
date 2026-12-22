@@ -1,0 +1,52 @@
+name: yan-meeting-assistant
+services:
+  joinly:
+    image: yan-joinly:bilingual-v0.5.4
+    container_name: yan-joinly
+    build:
+      context: .
+      dockerfile: container/Dockerfile
+    platform: "${JOINLY_CONTAINER_PLATFORM:-linux/amd64}"
+    init: true
+    restart: "no"
+    ports:
+      - "127.0.0.1:8000:8000"
+    shm_size: 1gb
+    mem_limit: 4g
+    cpus: 4
+    environment:
+      JOINLY_NAME: "Yan's AI Assistant"
+      JOINLY_LANGUAGE: auto
+      JOINLY_DEVICE: cpu
+      JOINLY_STT: whisper
+      JOINLY_TTS: kokoro
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      HF_HUB_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+    command:
+      - --server
+      - --name
+      - "Yan's AI Assistant"
+      - --lang
+      - auto
+      - --stt
+      - whisper
+      - --stt-arg
+      - compute_type=int8
+      - --stt-arg
+      - min_audio=0.4
+      - --stt-arg
+      - min_silence=0.6
+      - --transcription-controller-arg
+      - utterance_tail_seconds=0.5
+      - --transcription-controller-arg
+      - no_speech_event_delay=0.4
+      - --tts
+      - kokoro
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12

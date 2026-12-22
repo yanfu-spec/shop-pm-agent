@@ -1,0 +1,8 @@
+*
+!container/
+!container/**
+!config/
+!config/bilingual-requirements.txt
+!vendor/joinly/joinly/providers/browser/camera_feed.py
+!vendor/joinly/joinly/providers/browser/meeting_provider.py
+!vendor/joinly/joinly/providers/browser/platforms/zoom.py
