@@ -1,0 +1,32 @@
+# Local runtime, caches, and generated output
+.runtime/
+.venv/
+.tools/
+.c/
+.c-arm/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.py[cod]
+*.log
+*.sqlite*
+*.db
+*.db-*
+*.zip
+
+# Real meetings, meeting permissions, and private reference material
+meetings/
+authorizations/
+reports/
+recordings/
+transcripts/
+context/sources/
+*.jsonl
+
+# Environment credentials and key files
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
